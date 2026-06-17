@@ -1,0 +1,711 @@
+/* =========================================================================
+   Mondial 26 — identité visuelle Coupe du Monde 2026
+   Palette : fond encre sombre + accents multicolores (vert, bleu, rouge,
+   doré) inspirés des 3 pays hôtes (USA, Canada, Mexique) et de l'identité
+   officielle vibrante. Mobile-first, responsive, animations légères.
+   ========================================================================= */
+
+:root {
+  --ink: #0b1020;
+  --ink-2: #121a31;
+  --surface: #18213d;
+  --surface-2: #1f2a4a;
+  --line: #2a3658;
+  --text: #eef2ff;
+  --text-dim: #9aa6c8;
+
+  /* Accents 2026 */
+  --green: #00b894;
+  --blue: #0984e3;
+  --red: #e84118;
+  --gold: #fbc531;
+
+  --grad: linear-gradient(115deg, var(--green) 0%, var(--blue) 35%, var(--red) 68%, var(--gold) 100%);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --maxw: 1120px;
+
+  --font: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(9, 132, 227, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(0, 184, 148, 0.16), transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(232, 65, 24, 0.12), transparent 60%),
+    var(--ink);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+}
+
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 16, 32, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.brand__accent {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.emblem {
+  transition: transform 0.25s ease;
+}
+
+.brand:hover .emblem {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.navbar__links {
+  margin-left: auto;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-weight: 600;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+  background: var(--grad);
+}
+
+.navbar__toggle {
+  display: none;
+  margin-left: auto;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.navbar__toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+/* ---------------- Layout / pages ---------------- */
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.page-title {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 0 0 0.4rem;
+}
+
+.page-subtitle {
+  color: var(--text-dim);
+  max-width: 60ch;
+  margin: 0 0 2rem;
+  line-height: 1.6;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  margin: 2.5rem 0 1.25rem;
+  position: relative;
+  padding-left: 0.85rem;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 5px;
+  border-radius: 4px;
+  background: var(--grad);
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+  padding: 2.5rem 0 1rem;
+}
+
+.hero__kicker {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0 0 0.75rem;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  max-width: 18ch;
+}
+
+.hero__lead {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 58ch;
+  margin: 0;
+}
+
+/* ---------------- Filtres ---------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filters__search,
+.filters__select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.filters__search {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.filters__search:focus,
+.filters__select:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.filters__reset {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.filters__reset:hover {
+  color: var(--text);
+  border-color: var(--red);
+}
+
+.results-count {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+}
+
+.empty {
+  color: var(--text-dim);
+  padding: 2rem 0;
+}
+
+/* ---------------- Grilles & cartes équipes ---------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: var(--shadow);
+}
+
+.team-card__flag {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--ink-2);
+  overflow: hidden;
+}
+
+.team-card__flag .flag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-card__flag .flag {
+  transform: scale(1.06);
+}
+
+.team-card__body {
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.team-card__name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.team-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+}
+
+.badge--group {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: transparent;
+}
+
+.badge--conf {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* ---------------- Fiche détail ---------------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.flag--large {
+  width: 160px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+.detail-header__name {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin: 0 0 0.6rem;
+}
+
+.detail-header__badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.detail-blurb {
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-width: 65ch;
+  margin: 1.5rem 0 0;
+  font-size: 1.05rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stat-card__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+
+.stat-card__value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.stat-card__value--sm {
+  font-size: 1.05rem;
+}
+
+/* ---------------- Groupes ---------------- */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.group-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.group-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.group-card__header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.group-card__letter {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--grad);
+}
+
+.group-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+}
+
+.group-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease;
+}
+
+.group-row:hover {
+  background: var(--surface-2);
+}
+
+.group-row .flag {
+  width: 32px;
+  height: auto;
+  border-radius: 3px;
+}
+
+.group-row__name {
+  font-weight: 600;
+}
+
+.group-row__conf {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+/* ---------------- Cartes titres / records ---------------- */
+.title-card,
+.record-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.title-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title-card .flag {
+  width: 64px;
+  height: auto;
+  border-radius: 6px;
+}
+
+.title-card__country {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.title-card__count {
+  margin: 0.2rem 0;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.title-card__years {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.record-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.record-card__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+
+.record-card__value {
+  font-weight: 700;
+}
+
+/* ---------------- Tableaux ---------------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.table th,
+.table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  background: var(--ink-2);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.table__year {
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.table__winner,
+.table__runner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.table__winner .flag,
+.table__runner .flag {
+  width: 28px;
+  height: auto;
+  border-radius: 3px;
+}
+
+.table__score {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+.table__goals {
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------------- Boutons / footer ---------------- */
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--grad);
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.footer p {
+  margin: 0.3rem 0;
+}
+
+.footer__note {
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 720px) {
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar__links {
+    flex-basis: 100%;
+    flex-direction: column;
+    margin-left: 0;
+    display: none;
+  }
+
+  .navbar__links.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+}
