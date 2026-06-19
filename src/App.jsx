@@ -5,6 +5,8 @@ import TeamDetail from './pages/TeamDetail.jsx'
 import Groups from './pages/Groups.jsx'
 import Palmares from './pages/Palmares.jsx'
 import Scorers from './pages/Scorers.jsx'
+import Awards from './pages/Awards.jsx'
+import PlayerDetail from './pages/PlayerDetail.jsx'
 
 function NotFound() {
   return (
@@ -29,6 +31,8 @@ export default function App() {
           <Route path="/groupes" element={<Groups />} />
           <Route path="/palmares" element={<Palmares />} />
           <Route path="/buteurs" element={<Scorers />} />
+          <Route path="/recompenses" element={<Awards />} />
+          <Route path="/joueur/:id" element={<PlayerDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

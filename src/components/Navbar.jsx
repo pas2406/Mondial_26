@@ -7,6 +7,7 @@ const links = [
   { to: '/groupes', label: 'Groupes' },
   { to: '/palmares', label: 'Palmarès' },
   { to: '/buteurs', label: 'Buteurs' },
+  { to: '/recompenses', label: 'Récompenses' },
 ]
 
 export default function Navbar() {
