@@ -28,6 +28,26 @@ export const palmares = [
   { year: 2022, host: 'Qatar', winner: 'Argentine', winnerCode: 'ar', runnerUp: 'France', runnerUpCode: 'fr', score: '3–3 (4–2 t.a.b.)' },
 ]
 
+// Pays organisateurs ayant accueilli plusieurs éditions (récapitulatif).
+export const hostsCount = [
+  { country: 'Mexique', code: 'mx', times: 3, years: '1970, 1986, 2026' },
+  { country: 'Italie', code: 'it', times: 2, years: '1934, 1990' },
+  { country: 'France', code: 'fr', times: 2, years: '1938, 1998' },
+  { country: 'Brésil', code: 'br', times: 2, years: '1950, 2014' },
+  { country: 'Allemagne', code: 'de', times: 2, years: '1974, 2006' },
+  { country: 'États-Unis', code: 'us', times: 2, years: '1994, 2026' },
+]
+
+// Quelques faits marquants sur l'histoire de la compétition.
+export const keyFacts = [
+  { label: 'Première édition', value: '1930 en Uruguay — 13 équipes participantes' },
+  { label: 'Édition 2026', value: '23ᵉ édition — 1ʳᵉ à 48 équipes et à 3 pays hôtes (Canada, Mexique, USA)' },
+  { label: 'Pays le plus titré', value: 'Brésil — 5 sacres et seule nation présente à toutes les éditions' },
+  { label: 'Pays le plus organisateur', value: 'Mexique — 3 éditions accueillies (1970, 1986, 2026)' },
+  { label: 'Plus large victoire en finale', value: 'Brésil 5–2 Suède (1958)' },
+  { label: 'Tenant du titre', value: 'Argentine — championne en 2022 au Qatar' },
+]
+
 // Nombre de titres par nation (pour le récapitulatif)
 export const titlesCount = [
   { country: 'Brésil', code: 'br', titles: 5, years: '1958, 1962, 1970, 1994, 2002' },

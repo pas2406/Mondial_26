@@ -15,10 +15,10 @@ export default function Emblem({ size = 40 }) {
     >
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#00b894" />
-          <stop offset="33%" stopColor="#0984e3" />
-          <stop offset="66%" stopColor="#e84118" />
-          <stop offset="100%" stopColor="#fbc531" />
+          <stop offset="0%" stopColor="#0b63d6" />
+          <stop offset="38%" stopColor="#ffffff" />
+          <stop offset="70%" stopColor="#e11f2b" />
+          <stop offset="100%" stopColor="#1a9f5a" />
         </linearGradient>
       </defs>
       <rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1020" stroke={`url(#${id})`} strokeWidth="2.5" />

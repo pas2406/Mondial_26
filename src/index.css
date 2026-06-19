@@ -1,8 +1,7 @@
 /* =========================================================================
    Mondial 26 — identité visuelle Coupe du Monde 2026
-   Palette : fond encre sombre + accents multicolores (vert, bleu, rouge,
-   doré) inspirés des 3 pays hôtes (USA, Canada, Mexique) et de l'identité
-   officielle vibrante. Mobile-first, responsive, animations légères.
+   Palette officielle : BLEU · BLANC · ROUGE · VERT, posée sur un fond encre
+   sombre pour le contraste. Mobile-first, responsive, animations légères.
    ========================================================================= */
 
 :root {
@@ -14,13 +13,15 @@
   --text: #eef2ff;
   --text-dim: #9aa6c8;
 
-  /* Accents 2026 */
-  --green: #00b894;
-  --blue: #0984e3;
-  --red: #e84118;
+  /* Couleurs officielles 2026 : bleu · blanc · rouge · vert */
+  --blue: #0b63d6;
+  --white: #ffffff;
+  --red: #e11f2b;
+  --green: #1a9f5a;
+  /* Accent doré conservé pour quelques rehauts ponctuels */
   --gold: #fbc531;
 
-  --grad: linear-gradient(115deg, var(--green) 0%, var(--blue) 35%, var(--red) 68%, var(--gold) 100%);
+  --grad: linear-gradient(115deg, var(--blue) 0%, var(--white) 38%, var(--red) 70%, var(--green) 100%);
 
   --radius: 16px;
   --radius-sm: 10px;
@@ -43,9 +44,10 @@ body {
   font-family: var(--font);
   color: var(--text);
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(9, 132, 227, 0.18), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgba(0, 184, 148, 0.16), transparent 55%),
-    radial-gradient(900px 600px at 50% 120%, rgba(232, 65, 24, 0.12), transparent 60%),
+    radial-gradient(1200px 600px at 80% -10%, rgba(11, 99, 214, 0.20), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(26, 159, 90, 0.16), transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(225, 31, 43, 0.14), transparent 60%),
+    radial-gradient(700px 400px at 110% 60%, rgba(255, 255, 255, 0.06), transparent 60%),
     var(--ink);
   background-attachment: fixed;
   min-height: 100vh;
@@ -203,6 +205,26 @@ img {
   border-radius: 4px;
   background: var(--grad);
 }
+
+/* ---------------- Barre quadricolore (bleu · blanc · rouge · vert) -------- */
+.flag-stripe {
+  display: flex;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 1.5rem;
+  max-width: 320px;
+  box-shadow: var(--shadow);
+}
+
+.flag-stripe span {
+  flex: 1;
+}
+
+.flag-stripe span:nth-child(1) { background: var(--blue); }
+.flag-stripe span:nth-child(2) { background: var(--white); }
+.flag-stripe span:nth-child(3) { background: var(--red); }
+.flag-stripe span:nth-child(4) { background: var(--green); }
 
 /* ---------------- Hero ---------------- */
 .hero {

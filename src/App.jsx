@@ -37,8 +37,8 @@ export default function App() {
           <strong>Mondial 26</strong> — hub non officiel de la Coupe du Monde 2026.
         </p>
         <p className="footer__note">
-          Drapeaux fournis par flagcdn.com. Données de qualification et de groupes
-          indicatives, à vérifier avant publication.
+          Drapeaux fournis par flagcdn.com. Groupes issus du tirage au sort final
+          du 5 décembre 2025. Site non officiel à vocation informative.
         </p>
       </footer>
     </div>
